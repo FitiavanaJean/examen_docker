@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  postgres:
+    build: .
+    container_name: car_prediction_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: car_prediction
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - dev_shop-auto-network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  dev_shop-auto-network:
+    external: true
